@@ -55,7 +55,7 @@ module Poker
     # @return [Symbol] Score of hand (e.g. `:full_house`)
     # @see SCORES
     def score
-      SCORES.reverse.map { |score| break score if send score }
+      SCORES.reverse.find { send "#{it}?" }
     end
 
     # Used for comparing two [Hand]s
@@ -67,44 +67,44 @@ module Poker
 
     private
 
-    def high_card
+    def high_card?
       true
     end
 
-    def one_pair
+    def one_pair?
       duplicates.values == [2]
     end
 
-    def two_pair
+    def two_pair?
       duplicates.values == [2, 2]
     end
 
-    def three_of_a_kind
+    def three_of_a_kind?
       duplicates.values == [3]
     end
 
-    def straight
+    def straight?
       cards.each_cons(2).all? { |card, next_card| next_card.value == card.next_highest_card&.value }
     end
 
-    def flush
+    def flush?
       suits.length == 1
     end
 
-    def full_house
+    def full_house?
       duplicates.values.sort == [2, 3]
     end
 
-    def four_of_a_kind
+    def four_of_a_kind?
       duplicates.values == [4]
     end
 
-    def straight_flush
-      straight && flush
+    def straight_flush?
+      straight? && flush?
     end
 
-    def royal_flush
-      straight && flush && highest_card.value == 'A'
+    def royal_flush?
+      straight? && flush? && highest_card.value == 'A'
     end
 
     def duplicates
