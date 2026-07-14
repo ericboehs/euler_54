@@ -1,7 +1,7 @@
 require 'test_helper'
 
 module Poker
-  class CardTest < MiniTest::Test
+  class CardTest < Minitest::Test
     def ace_of_spades
       Poker::Card.new 'a', 's'
     end

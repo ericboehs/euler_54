@@ -1,9 +1,12 @@
 source 'https://rubygems.org'
 
-ruby '2.4'
+ruby '~> 4.0'
 
-gem 'sinatra'
 gem 'pry'
+gem 'rackup'
+gem 'rake'
+gem 'puma'
+gem 'sinatra'
 
 group :test do
   gem 'minitest'
